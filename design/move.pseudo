@@ -7,19 +7,48 @@
 # Write pseudocode, not Python code. Use clear indentation and course-appropriate
 # keywords such as INPUT, OUTPUT, IF, ELSE, WHILE, SET, or similar terms.
 
-# TODO 1: Identify the information the movement process needs.
-# Consider the player's current room and movement command.
+# TODO 1: START in the Great Hall
+Enter your move: MOVE NORTH to the Living Room
+TAKE the Potion
 
-# TODO 2: Prompt for and receive the player's movement command.
+START
+    itemsCollected = empty list
 
-# TODO 3: Validate whether the requested movement is possible from the
-# current room. Show the decision clearly.
+    OUTPUT "You are in the Great Hall."
 
-# TODO 4: Describe what happens when the movement command is valid.
-# Include the room update and player output.
+    MOVE NORTH to the Living Room
+    TAKE the Potion
+    ADD "Potion" to itemsCollected
 
-# TODO 5: Describe what happens when the movement command is invalid.
-# Include the output the player should receive.
+    MOVE NORTH to the Common Room
+    TAKE the Sword
+    ADD "Sword" to itemsCollected
 
-# TODO 6: Show how movement fits into repeated gameplay.
-# The final game continues accepting commands until a required ending occurs.
+    MOVE NORTH to the Library
+    TAKE the Shield
+    ADD "Shield" to itemsCollected
+
+    MOVE EAST to the Lounge Room
+    TAKE the Helmet
+    ADD "Helmet" to itemsCollected
+
+    MOVE EAST to the Dining Room
+    TAKE the Chest Piece
+    ADD "Chest Piece" to itemsCollected
+
+    MOVE SOUTH to the Ballroom
+    TAKE the Leggings
+    ADD "Leggings" to itemsCollected
+
+    IF itemsCollected contains all of
+       "Potion", "Sword", "Shield", "Helmet", "Chest Piece", and "Leggings" THEN
+        MOVE SOUTH to the Throne Room
+        OUTPUT "You face the villain!"
+        OUTPUT "You have all the items. You win!"
+        END GAME
+    ELSE
+        OUTPUT "You do not have all the items. You cannot proceed or finish the game."
+        DO NOT allow entry to the Throne Room
+        DO NOT end the game
+    END IF
+END
